@@ -1,0 +1,26 @@
+# Python & runtime
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Secrets & local config
+.env
+*.keystore
+*.jks
+
+# Android build outputs
+build_cli/
+build/
+*.apk
+*.aab
+
+# OS & editor
+.DS_Store
+.idea/
+.vscode/

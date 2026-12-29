@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Deep obsidian background -->
+    <path
+        android:fillColor="#0E1016"
+        android:pathData="M0,0h108v108h-108z" />
+
+    <!-- Subtle inner metallic disc -->
+    <path
+        android:fillColor="#171A24"
+        android:pathData="M54,16 A38,38 0 1,1 53.99,16 Z" />
+
+    <!-- Walkman Champagne Gold outer precision ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D4AF6A"
+        android:strokeWidth="2.4"
+        android:pathData="M54,18 A36,36 0 1,1 53.99,18 Z" />
+
+    <!-- Subtle inner track groove -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#3A352A"
+        android:strokeWidth="1.2"
+        android:pathData="M54,26 A28,28 0 1,1 53.99,26 Z" />
+
+    <!-- Stylized Roon / Hi-Res golden soundwave bars -->
+    <path
+        android:fillColor="#D4AF6A"
+        android:pathData="M34,47 h4 v14 h-4 z" />
+    <path
+        android:fillColor="#E8C988"
+        android:pathData="M43,39 h4 v30 h-4 z" />
+    <path
+        android:fillColor="#F5DDA6"
+        android:pathData="M52,33 h4 v42 h-4 z" />
+    <path
+        android:fillColor="#E8C988"
+        android:pathData="M61,39 h4 v30 h-4 z" />
+    <path
+        android:fillColor="#D4AF6A"
+        android:pathData="M70,47 h4 v14 h-4 z" />
+
+    <!-- Bit-perfect emerald dot accent -->
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M54,81 A2.6,2.6 0 1,1 53.99,81 Z" />
+</vector>

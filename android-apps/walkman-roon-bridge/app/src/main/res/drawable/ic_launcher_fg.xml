@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Delicate Hairline Champagne Gold Ring (fits cleanly inside circular mask) -->
+    <path
+        android:strokeColor="#D4AF6A"
+        android:strokeWidth="1.6"
+        android:strokeAlpha="0.85"
+        android:pathData="M54,22 A32,32 0 1,0 54,86 A32,32 0 1,0 54,22 Z" />
+
+    <!-- Hi-Fi Acoustic Bridge Waveform Bars (Roon-inspired symmetrical precision) -->
+    <!-- Center Tall Peak -->
+    <path
+        android:fillColor="#F3D598"
+        android:pathData="M52.3,35 h3.4 a1.7,1.7 0 0,1 1.7,1.7 v34.6 a1.7,1.7 0 0,1 -1.7,1.7 h-3.4 a1.7,1.7 0 0,1 -1.7,-1.7 v-34.6 a1.7,1.7 0 0,1 1.7,-1.7 z" />
+    <!-- Inner Pair -->
+    <path
+        android:fillColor="#DFBC78"
+        android:pathData="M43.3,41 h3.4 a1.7,1.7 0 0,1 1.7,1.7 v22.6 a1.7,1.7 0 0,1 -1.7,1.7 h-3.4 a1.7,1.7 0 0,1 -1.7,-1.7 v-22.6 a1.7,1.7 0 0,1 1.7,-1.7 z" />
+    <path
+        android:fillColor="#DFBC78"
+        android:pathData="M61.3,41 h3.4 a1.7,1.7 0 0,1 1.7,1.7 v22.6 a1.7,1.7 0 0,1 -1.7,1.7 h-3.4 a1.7,1.7 0 0,1 -1.7,-1.7 v-22.6 a1.7,1.7 0 0,1 1.7,-1.7 z" />
+    <!-- Outer Pair -->
+    <path
+        android:fillColor="#C49A52"
+        android:pathData="M34.3,47.5 h3.4 a1.7,1.7 0 0,1 1.7,1.7 v9.6 a1.7,1.7 0 0,1 -1.7,1.7 h-3.4 a1.7,1.7 0 0,1 -1.7,-1.7 v-9.6 a1.7,1.7 0 0,1 1.7,-1.7 z" />
+    <path
+        android:fillColor="#C49A52"
+        android:pathData="M70.3,47.5 h3.4 a1.7,1.7 0 0,1 1.7,1.7 v9.6 a1.7,1.7 0 0,1 -1.7,1.7 h-3.4 a1.7,1.7 0 0,1 -1.7,-1.7 v-9.6 a1.7,1.7 0 0,1 1.7,-1.7 z" />
+</vector>

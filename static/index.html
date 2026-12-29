@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090A0E">
+  <title>Unraid Walkman Studio</title>
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">W</span><div><strong>WALKMAN</strong><small>UNRAID STUDIO</small></div></div>
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+        <button class="nav-tab active" id="nav-library" data-view="library"><span>◈</span>曲库浏览</button>
+        <button class="nav-tab" id="nav-health" data-view="health"><span>✦</span>全库体检</button>
+        <button class="nav-tab" id="nav-walkman" data-view="walkman"><span>◉</span>Walkman 工作区与直推</button>
+        <button class="nav-tab" id="nav-jobs" data-view="jobs"><span>◌</span>任务中心</button>
+        <button class="nav-tab" id="nav-settings" data-view="settings"><span>⚙</span>设置</button>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span><span>Studio Ready</span><span class="version">v2.0</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="打开导航">☰</button>
+        <div class="topbar-title"><span id="page-kicker">LIBRARY</span><h1 id="page-title">曲库浏览</h1></div>
+        <div class="topbar-actions"><span class="connection-chip" id="walkman-status"><i class="status-dot muted"></i>Walkman 未连接</span><button class="icon-button" id="refresh-app" title="刷新">↻</button></div>
+      </header>
+
+      <section class="view active" id="view-library" data-view-panel="library">
+        <div class="quick-jumps" id="quick-jumps">
+          <button class="jump-pill active" data-path="">全部目录 <b id="stat-total-tracks">—</b></button>
+          <button class="jump-pill" data-path="音乐库">♫ Roon 音乐库</button>
+          <button class="jump-pill" data-path="walkman">♧ Walkman 工作区</button>
+        </div>
+        <div class="breadcrumb-bar"><div class="breadcrumb" id="library-breadcrumb"><button data-path="">音乐库</button></div><div class="library-toolbar"><button class="button outline" id="folder-cover-button">🖼 整夹/专辑匹配封面</button><button class="button ghost" id="scan-folder-button">扫描当前目录</button><button class="button gold" id="scan-library-button">全库扫描</button></div></div>
+        <div class="search-row"><div class="search-box"><span>⌕</span><input id="library-search" type="search" placeholder="搜索标题、艺术家、专辑或路径…"><kbd>⌘ K</kbd></div><button class="button outline" id="upload-button">＋ 上传文件</button><input id="upload-input" type="file" multiple hidden></div>
+        <div class="upload-zone" id="upload-zone"><div class="upload-icon">⇧</div><div><strong>拖拽音乐文件或文件夹到这里</strong><p>支持 FLAC · MP3 · M4A · DSF · WAV · APE · OGG · OPUS</p></div><button class="text-button" id="browse-upload-button">选择文件</button></div>
+        <div class="selection-toolbar hidden" id="selection-toolbar"><span><b id="selected-count">0</b> 首已选择</span><div class="toolbar-actions"><button data-action="workspace-add">加入工作区</button><button data-action="walkman-push">一键直推黑砖</button><button data-action="convert">无损转 FLAC</button><button data-action="metadata-search">匹配封面/元数据</button><button data-action="batch-upgrade">一键升级高清封面</button><button data-action="mkdir">新建文件夹</button><button data-action="rename">重命名</button><button data-action="delete" class="danger">删除</button></div></div>
+        <div class="content-grid"><section class="panel folder-panel"><div class="panel-heading"><div><span class="eyebrow">DIRECTORIES</span><h2>目录</h2></div><span class="muted" id="folder-count">0 个目录</span></div><div class="folder-grid" id="folder-grid"><div class="empty-state">正在加载目录…</div></div></section>
+        <section class="panel track-panel"><div class="panel-heading"><div><span class="eyebrow">TRACKS</span><h2>音轨</h2></div><div class="table-tools"><select id="library-page-size"><option>50</option><option selected>100</option><option>200</option></select><span class="muted" id="track-total">0 首</span></div></div><div class="table-wrap"><table id="track-table"><thead><tr><th class="check-col"><input type="checkbox" id="select-all-tracks"></th><th>音轨</th><th>格式</th><th>规格</th><th>时长</th><th>封面</th><th></th></tr></thead><tbody id="track-table-body"><tr><td colspan="7" class="empty-state">正在加载音轨…</td></tr></tbody></table></div><div class="pagination" id="library-pagination"><button id="library-prev">‹</button><span id="library-page-label">第 1 页</span><button id="library-next">›</button></div></section></div>
+      </section>
+
+      <section class="view" id="view-health" data-view-panel="health"><div class="view-intro"><div><span class="eyebrow">LIBRARY HEALTH</span><h2>全库体检</h2><p>快速定位封面、元数据与格式问题</p></div><button class="button gold" id="fix-progressive-button">修复渐进式 JPEG</button></div><div class="scope-switcher" id="health-scope"><button class="active" data-scope="all">全部目录</button><button data-scope="roon">Roon 音乐库</button><button data-scope="walkman">Walkman 工作区</button></div><div class="health-cards" id="health-summary"><article class="health-card" data-condition="no_cover"><span class="health-icon red">▧</span><div><strong id="health-no-cover">—</strong><span>缺少封面</span></div></article><article class="health-card" data-condition="low_res_600"><span class="health-icon amber">□</span><div><strong id="health-low-600">—</strong><span>封面低于 600px</span></div></article><article class="health-card" data-condition="low_res_1000"><span class="health-icon gold">◇</span><div><strong id="health-low-1000">—</strong><span>封面低于 1000px</span></div></article><article class="health-card" data-condition="progressive_jpeg"><span class="health-icon blue">◈</span><div><strong id="health-progressive">—</strong><span>渐进式 JPEG</span></div></article><article class="health-card" data-condition="missing_meta"><span class="health-icon purple">Aa</span><div><strong id="health-missing-meta">—</strong><span>缺少元数据</span></div></article><article class="health-card" data-condition="convertible"><span class="health-icon green">FL</span><div><strong id="health-convertible">—</strong><span>可转为 FLAC</span></div></article></div><section class="panel issue-panel"><div class="panel-heading"><div><span class="eyebrow">ISSUE QUEUE</span><h2 id="health-issue-title">问题列表</h2></div><span class="muted" id="health-issue-total">0 项</span></div><div class="table-wrap"><table><thead><tr><th>文件</th><th>艺术家 / 专辑</th><th>问题</th><th>规格</th><th></th></tr></thead><tbody id="health-table-body"><tr><td colspan="5" class="empty-state">选择上方分类查看问题</td></tr></tbody></table></div><div class="pagination"><button id="health-prev">‹</button><span id="health-page-label">第 1 页</span><button id="health-next">›</button></div></section></section>
+
+      <section class="view" id="view-walkman" data-view-panel="walkman"><div class="view-intro"><div><span class="eyebrow">WALKMAN CONSOLE</span><h2>工作区与直推</h2><p>整理工作区并推送到 Sony Walkman</p></div><button class="button gold" id="walkman-connect-button">连接 Walkman</button></div><div class="device-bar" id="device-bar"><div class="device-state"><span class="pulse-dot"></span><div><strong id="device-name">Sony WM1AM3</strong><small id="device-url">http://192.168.123.245:8899</small></div></div><div class="volume-stats" id="volume-stats"><span>内部存储 <b>—</b></span><span>TF Card <b>—</b></span></div></div><div class="walkman-split"><section class="panel workspace-panel"><div class="panel-heading"><div><span class="eyebrow">UNRAID</span><h2>/music/walkman</h2></div><button class="button outline" id="workspace-sync-button">同步到 Walkman</button></div><div class="workspace-path" id="workspace-path">/music/walkman</div><div class="directory-list" id="workspace-list"><div class="empty-state">正在加载工作区…</div></div></section><section class="panel walkman-browser-panel"><div class="panel-heading"><div><span class="eyebrow">LIVE DEVICE</span><h2>Walkman 目录</h2></div><div class="inline-actions"><select id="walkman-volume-select"><option value="">选择存储卷</option></select><button class="icon-button" id="walkman-refresh">↻</button></div></div><div class="device-path" id="walkman-path">/</div><div class="directory-list" id="walkman-directory-list"><div class="empty-state">连接后浏览 Walkman 目录</div></div><div class="browser-footer"><button class="button ghost" id="walkman-mkdir-button">＋ 新建目录</button><button class="button gold" id="walkman-push-target-button">选择此目录为推送目标</button></div></section></div></section>
+
+      <section class="view" id="view-jobs" data-view-panel="jobs"><div class="view-intro"><div><span class="eyebrow">BACKGROUND TASKS</span><h2>任务中心</h2><p>扫描、转换、元数据与推送任务实时状态</p></div><span class="live-label"><i class="status-dot"></i>LIVE</span></div><div class="jobs-list" id="jobs-list"><div class="empty-state">暂无后台任务</div></div></section>
+
+      <section class="view" id="view-settings" data-view-panel="settings"><div class="view-intro"><div><span class="eyebrow">CONFIGURATION</span><h2>设置</h2><p>配置本地目录与 Walkman 连接</p></div><button class="button gold" id="save-settings-button">保存设置</button></div><form class="settings-form" id="settings-form"><div class="form-section"><span class="eyebrow">PATHS & CONNECTION</span><label>Walkman URL<input id="setting-walkman-url" name="walkman_url" type="url" placeholder="http://192.168.123.245:8899"></label><label>Roon 音乐库目录<input id="setting-roon-dir" name="roon_dir" type="text" placeholder="音乐库"></label><label>Walkman 工作区目录<input id="setting-workspace-dir" name="walkman_workspace_dir" type="text" placeholder="walkman"></label></div><div class="form-section"><span class="eyebrow">METADATA</span><label>Discogs Personal Access Token<input id="setting-discogs-token" name="discogs_token" type="password" placeholder="可选"></label><p class="form-note">Token 仅用于 Discogs 封面与专辑信息检索。</p></div></form></section>
+    </main>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden" aria-hidden="true"><div id="modal-box" class="modal-box" role="dialog" aria-modal="true"><div class="modal-header"><div><span class="eyebrow" id="modal-kicker">ACTION</span><h2 id="modal-title">操作</h2></div><button class="icon-button" id="modal-close">×</button></div><div id="modal-body" class="modal-body"></div><div class="modal-footer" id="modal-footer"></div></div></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

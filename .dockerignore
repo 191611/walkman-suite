@@ -1,0 +1,14 @@
+.git
+.gitignore
+.pytest_cache
+__pycache__
+android-apps
+tests
+SPEC.md
+README.md
+unraid-template.xml
+deploy-unraid.sh
+docker-compose.yml
+.env
+.env.example
+data

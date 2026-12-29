@@ -1,0 +1,17 @@
+services:
+  unraidwalkman:
+    build: .
+    container_name: unraidwalkman
+    ports:
+      - "${PORT:-8765}:8765"
+    volumes:
+      - "${MUSIC_DIR:-/mnt/user/Musics}:/music"
+      - "${DATA_DIR:-/mnt/user/appdata/unraidwalkman}:/data"
+    environment:
+      WALKMAN_URL: "${WALKMAN_URL:-http://192.168.123.245:8899}"
+      ROON_DIR: "${ROON_DIR:-音乐库}"
+      WALKMAN_WORKSPACE_DIR: "${WALKMAN_WORKSPACE_DIR:-walkman}"
+      DISCOGS_TOKEN: "${DISCOGS_TOKEN:-}"
+      MUSIC_DIR: /music
+      DATA_DIR: /data
+    restart: unless-stopped

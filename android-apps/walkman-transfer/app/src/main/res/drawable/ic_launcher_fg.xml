@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Champagne Gold Outer Ring -->
+    <path
+        android:strokeColor="#D4AF6A"
+        android:strokeWidth="1.6"
+        android:strokeAlpha="0.85"
+        android:pathData="M54,22 A32,32 0 1,0 54,86 A32,32 0 1,0 54,22 Z" />
+
+    <!-- Top Wi-Fi Arcs -->
+    <path
+        android:strokeColor="#F3D598"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M38,44 A22,22 0 0,1 70,44" />
+    <path
+        android:strokeColor="#D4AF6A"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M43.5,50 A14.5,14.5 0 0,1 64.5,50" />
+
+    <!-- Crisp Bidirectional Transfer Arrows (Up / Down) -->
+    <path
+        android:strokeColor="#F3D598"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M47,73 V56 M42,61 L47,56 L52,61" />
+    <path
+        android:strokeColor="#C9A25B"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M61,56 V73 M56,68 L61,73 L66,68" />
+</vector>

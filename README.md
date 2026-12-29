@@ -86,6 +86,22 @@
 * **双模式无损转 FLAC（严禁碰 DSD）**：内置 `ffmpeg` 将 WAV/APE/ALAC 无损转 FLAC（自动拒绝 `.dsf/.dff`），支持 **原地转换**（保留 / 移入 `.trash_converted` 防 Roon 重复 / 校验后删除）或 **仅输出到 `/music/walkman` 工作区** 不动原曲库；
 * **硬链接零空间工作区 & 直推黑砖**：选中曲库专辑一键硬链接加入 `/music/walkman`（零额外硬盘占用），实时浏览黑砖 TF 卡目录并 64KB 流式增量直推。
 
+### 免费获取与填写 Discogs Token（强烈推荐 · 解锁 1700 万张实体 CD 库）
+
+填写免费的 Discogs Token 后，即可在 **Unraid Walkman Studio**、**Walkman CD**、**Walkman 整理** 中解锁 **Discogs 实体唱片编号 / 条形码精准检索、古典首版压制信息与高清原图封面**。
+
+1. **30 秒免费获取 Token**：
+   * 登录 [discogs.com](https://www.discogs.com/)（免费注册）；
+   * 打开开发者设置页：**[https://www.discogs.com/settings/developers](https://www.discogs.com/settings/developers)**；
+   * 点击 **`Generate new token`**，复制生成的 40 位字符即可（即时生效，无需审核）。
+2. **如何填写到各端**：
+   * **Unraid Walkman Studio（Web 端）**：打开网页 → 左侧 **「设置」** → 粘贴至 **`Discogs Personal Access Token`** → 点击 **「保存设置」**（或写在 `.env` 的 `DISCOGS_TOKEN=` 中）；
+   * **Walkman CD / Walkman 整理（黑砖 App 端）**：点击顶部/搜碟栏的 **`Discogs Token`** 按钮粘贴保存，按钮变绿显示 **`✓ Discogs`** 即启用成功。
+   * **黑砖免手打小技巧**：打开 App 弹窗并点一下输入框让光标闪起，在电脑终端用 ADB 一秒写入：
+     ```bash
+     adb shell input text <粘贴你的_Discogs_Token>
+     ```
+
 ### 快速部署（Unraid Docker）
 
 ```bash
@@ -133,6 +149,16 @@ docker compose up -d --build
 * **Classical Multi-CD Smart Alignment**: Flattens Discogs `index → sub_tracks`, auto-maps out-of-order CD folders to `Disc 1..N` via track count + duration fingerprints, with per-disc & per-track manual overrides.
 * **Dual-Mode Lossless FLAC Converter**: WAV/APE/ALAC → FLAC via `ffmpeg` (strictly skipping DSD/DSF/DFF), either in-place (`keep` / `.trash_converted` / `delete`) or outputting directly into `/music/walkman`.
 * **Zero-Copy Hardlink Workspace & Direct Walkman Push**: Stage albums via hardlinks in `/music/walkman` and stream directly to `Walkman Transfer` (`:8899`).
+
+### Getting & Configuring a Free Discogs Token (Recommended)
+
+A free Discogs Personal Access Token unlocks **catalog number (`CatNo`) & barcode search, classical pressing details, and original HD cover scans** across Unraid Walkman Studio, Walkman CD, and Walkman Tagger:
+
+1. Sign in to [discogs.com](https://www.discogs.com/) and open **[https://www.discogs.com/settings/developers](https://www.discogs.com/settings/developers)**.
+2. Click **`Generate new token`** and copy the generated 40-character token (instant & free).
+3. **Where to enter it**:
+   * **Unraid Walkman Studio**: Open WebUI → **Settings** → paste into **`Discogs Personal Access Token`** → **Save** (or set `DISCOGS_TOKEN=` in `.env`).
+   * **Walkman CD / Walkman Tagger**: Tap **`Discogs Token`** in the app and paste (turns green **`✓ Discogs`** once active). Tip: tap the input box on Walkman and inject it from your computer via `adb shell input text <YOUR_DISCOGS_TOKEN>`.
 
 ### Quick Start (Docker)
 

@@ -1,12 +1,12 @@
-# Walkman Suite — Unraid Music Studio & Sony Walkman Companion Apps
+# Walkman Suite — Sony Walkman WM1AM3 原生发烧生态 & Unraid 无损曲库管家
 
 <p align="center">
   <img src="static/icon.png" width="96" alt="Walkman Suite Icon" />
 </p>
 
 <p align="center">
-  <strong>一站式 Sony Walkman（WM1AM3）+ Unraid NAS + Roon Core 无损音乐管理与传输生态套装</strong><br/>
-  <em>End-to-end Lossless Music Library Manager, 6-Source Metadata/Cover Studio, USB CD Ripper &amp; LAN Push Suite for Sony Walkman + Unraid + Roon</em>
+  <strong>专为 Sony Walkman（WM1AM3 等安卓 Walkman）+ Unraid NAS + Roon Core 打造的黑金旗舰全链路无损音频套装</strong><br/>
+  <em>Audiophile-grade Native Android Suite (Hi-Res Roon Bridge, Offset-Corrected USB CD Ripper, Streaming Wi-Fi/SMB Transfer, 5-Source Cover Tagger) + Unraid Docker Library Studio</em>
 </p>
 
 <p align="center">
@@ -22,15 +22,43 @@
 <a id="中文说明"></a>
 ## 中文说明
 
-### 实机界面预览
+### 为什么做这套工具？
+索尼安卓 Walkman（如黑砖三代 WM1AM3、二代 WM1AM2 等）硬件素质极佳，但日常折腾发烧曲库时有四个长期痛点：**第三方 App 难走高解析直通通道、实体 CD 抓轨依赖电脑、大容量无损/DSD 传歌慢且 W.Music 不刷新、古典/老专辑封面糊或渐进式 JPEG 不显示**。
 
-#### 1) 黑砖 4 大原生 Android App（黑金旗舰 UI · [查看完整 App 图文手册](docs/ANDROID_APPS_MANUAL.md)）
+**Walkman Suite** 用统一的**黑曜石 × 香槟金**旗舰设计，把 **4 个黑砖原生 App + 1 个 Unraid Docker 曲库控制台** 打通为完整闭环：
+
+---
+
+### 黑砖 4 大原生 App 核心亮点（[完整 App 图文手册 →](docs/ANDROID_APPS_MANUAL.md)）
 
 | Walkman Roon Bridge | Walkman CD（USB 抓轨） | Walkman 传歌（:8899 / SMB） | Walkman 整理（5 源修图） |
 | :---: | :---: | :---: | :---: |
 | ![Walkman Roon Bridge](docs/images/app-01-roon-bridge.png) | ![Walkman CD](docs/images/app-02-cd-player.png) | ![Walkman 传歌](docs/images/app-03-transfer.png) | ![Walkman 整理](docs/images/app-04-tagger.png) |
 
-#### 2) Unraid Walkman Studio Web 端（[查看完整部署与使用手册](docs/USER_MANUAL.md)）
+#### 1. 🎧 Walkman Roon Bridge — 原生高解析 Roon 串流桥接
+* **突破安卓低采样率限制**：深度适配 Sony Walkman 原生硬件音频输出通道，支持 **UP TO 384 kHz PCM / DSD** 高规格直通播放，告别普通第三方客户端被强行重采样的音质劣化；
+* **Roon 扩展联动 + 无边框高清封面**：接入 Roon 扩展协议，实时同步高清专辑封面（纯黑底 `FIT_CENTER` 零裁剪）、古典多行长曲名完整显示与双向切歌/进度控制；
+* **极简待机仪表盘**：待机自动切换为低功耗采样率状态页，常驻无干扰。
+
+#### 2. 💿 Walkman CD — 免电脑 USB 光驱直抓无损 FLAC（带光驱偏移补偿）
+* **发烧级光驱读取偏移校正（Drive Offset Correction）**：内置常见外置光驱 **AccurateRip 读取偏移数据库（`DriveOffsetDb`）**，通过底层 USB SCSI 指令精准读取 CDDA（44.1 kHz / 16-bit）并自动做采样级偏移补偿，直出无损 FLAC，精度看齐桌面 EAC/dBpoweramp；
+* **4 模精准搜碟 + 古典首版识别**：支持 **唱片编号（CatNo）/ 条形码（Barcode）/ 模糊 / Discogs 链接与 ID** 4 种检索模式，自动过滤黑胶 LP 与磁带、只留 CD 版次；
+* **版次详情预览 & 音轨数校验**：点击任意候选弹出高清大图封面、压制国家/年份/厂牌/Notes 备注及完整分乐章曲目表，绿标自动提示 **`✓ 音轨数完全吻合`**，抓轨后自动内嵌 Baseline JPEG 封面并同步生成 `cover.jpg` / `folder.jpg`。
+
+#### 3. ⚡ Walkman 整理 — 5 源高清封面抓取 & 原图同款防误改引擎
+* **5 大音源智能优先级**：严格按 **Apple iTunes > QQ 音乐 > Discogs（1700 万实体盘库）> Deezer > 网易云音乐** 排序；自动清洗 `[Hi-Res]`、`(FLAC)`、`24bit`、`无损` 等文件名杂质，双向兼容「曲名-歌手」与「歌手-曲名」；
+* **视觉像素比对（`≥ 95%` 原图同款一键升级）**：采用两阶段极速筛选（6 线程先拉轻量缩略图初筛前 40 张，命中 `≥ 95%` 原图同款再拉高清原图复核），支持 **`仅升级低清（< 600px）`** 或 **`升级全部 < 1000px`**，只把模糊老图替换为同款 1000×1000 高清图，绝不乱换封面；
+* **时长指纹硬门禁（古典乐章防误改）**：读取本地 FLAC / MP3 / DSF 精确时长，**只有时长吻合的曲目才允许修改曲名、轨号和文件名**，时长未吻合仅升级高清封面与专辑信息，彻底避免协奏曲第 1/2/3 乐章共用封面导致互相覆盖；
+* **强制 Baseline JPEG 规范**：所有写入的封面统一转码为标准非渐进式 Baseline JPEG，彻底根治索尼 W.Music “有内嵌封面却显示黑块/问号”的兼容性问题。
+
+#### 4. 🚀 Walkman 传歌 — 64KB 流式极速传歌 & Unraid SMB 双向同步
+* **零内存溢出流式传输（`:8899`）**：内置零依赖 HTTP/1.1 服务端，64KB 分块直写磁盘，传 10GB+ DSD/FLAC 内存占用 `< 1MB`；支持电脑浏览器直接拖拽整张专辑文件夹，也支持被 Unraid 端一键直推；
+* **落盘即刻刷新 W.Music**：每传完一首自动触发 Android `MediaScannerConnection`，索尼原厂播放器秒速识别新歌与封面，无需重启或拔插 TF 卡；
+* **内置 SMB2/SMB3 客户端**：无需在 NAS 装任何软件，即可一键把黑砖内置存储 + TF 卡两侧的 `WalkmanCD` 抓轨目录合并增量推送到 Unraid，或反向浏览拉取 NAS 曲库到 TF 卡，支持 `#`、`?`、`%` 等古典乐特殊文件名安全转义。
+
+---
+
+### Unraid Walkman Studio（Docker Web 曲库管家 · [完整部署与使用手册 →](docs/USER_MANUAL.md)）
 
 | 曲库浏览与多碟分组视图 | 6 源封面匹配、编号/条码检索与多碟时长预览 |
 | :---: | :---: |
@@ -40,55 +68,58 @@
 | :---: | :---: |
 | ![全库体检](docs/images/03-health-check.png) | ![Walkman 工作区与直推](docs/images/04-walkman-workspace-push.png) |
 
-### 包含的 5 个主力应用
+* **30 万+ 大曲库流畅不爆内存**：SQLite WAL 索引 + `mtime_ns/size` 增量扫描 + 磁盘缩略图缓存 + 分页加载，目录列表直观标出 `缺封面` / `低清` / `✓ 封面完整`，多碟子文件夹右侧自动分组展示；
+* **古典多碟套装智能聚类对齐**：完整展开 Discogs `index → sub_tracks` 嵌套乐章；即使本地 `CD1..CD6` 文件夹命名不规范或字母序错乱，也能按音轨数 + 时长指纹自动 1 对 1 匹配 `Disc 1..N`，并支持碟片级/单曲级下拉手动微调与逐行勾选；
+* **全库 6 维体检 + 一键修复渐进式 JPEG**：一键筛出缺封面、`<600px`、`<1000px`、渐进式 JPEG、缺元数据、可转 FLAC 文件；
+* **双模式无损转 FLAC（严禁碰 DSD）**：内置 `ffmpeg` 将 WAV/APE/ALAC 无损转 FLAC（自动拒绝 `.dsf/.dff`），支持 **原地转换**（保留 / 移入 `.trash_converted` 防 Roon 重复 / 校验后删除）或 **仅输出到 `/music/walkman` 工作区** 不动原曲库；
+* **硬链接零空间工作区 & 直推黑砖**：选中曲库专辑一键硬链接加入 `/music/walkman`（零额外硬盘占用），实时浏览黑砖 TF 卡目录并 64KB 流式增量直推。
 
-| 模块 | 路径 | 平台 | 核心能力 |
-| :--- | :--- | :--- | :--- |
-| **Unraid Walkman Studio** | 根目录 (`backend/`, `static/`) | Unraid Docker (`:8765`) | 30 万+ 曲库 SQLite WAL 增量管理、6 源封面/元数据（模糊 / 唱片编号 / 条码 / Discogs ID、多碟智能聚类对齐与时长门禁）、双模式 WAV/APE/ALAC → FLAC 无损转换、硬链接工作区 & 一键直推黑砖 |
-| **Walkman Roon Bridge** | [`android-apps/walkman-roon-bridge`](android-apps/walkman-roon-bridge) | Android (Walkman) | 黑砖端 Roon 串流桥接 + 无边框高清封面播放界面 |
-| **Walkman CD** | [`android-apps/walkman-cd`](android-apps/walkman-cd) | Android (Walkman) | 外接 USB 光驱直抓无损 FLAC + Discogs / MusicBrainz 编号/条码搜碟与版次预览 |
-| **Walkman 传歌** | [`android-apps/walkman-transfer`](android-apps/walkman-transfer) | Android (Walkman) | 黑砖 `:8899` Wi-Fi 64KB 流式传歌服务端（自动触发索尼 W.Music 刷新）+ Unraid SMB 双向增量同步 |
-| **Walkman 整理** | [`android-apps/walkman-tagger`](android-apps/walkman-tagger) | Android (Walkman) | 黑砖本机 5 源高清封面/元数据整理、原图同款（≥95%）自动升级与时长门禁保护 |
+### 快速部署（Unraid Docker）
 
-### 快速开始
+```bash
+cp .env.example .env
+# 按需修改 .env 中的 MUSIC_DIR / DATA_DIR / WALKMAN_URL / DISCOGS_TOKEN
+docker compose up -d --build
+```
 
-* **Unraid Docker 部署**：
-  ```bash
-  cp .env.example .env
-  # 按需修改 .env 中的 MUSIC_DIR / DATA_DIR / WALKMAN_URL / DISCOGS_TOKEN
-  docker compose up -d --build
-  ```
-* **详细图文教程、Unraid 原生 DockerMan 模板部署、黑砖 4 个 App 安装与 FAQ**：请阅读 **[📖 完整使用与部署手册 (`docs/USER_MANUAL.md`)](docs/USER_MANUAL.md)**。
-* **预编译黑砖 APK**：前往 **[Releases](https://github.com/191611/walkman-suite/releases)** 按需下载安装。
+启动后浏览器访问 `http://<NAS_IP>:8765`。详细部署步骤（含 Unraid 原生 DockerMan 模板与黑金图标配置）请见 [docs/USER_MANUAL.md](docs/USER_MANUAL.md)，4 个黑砖签名 APK 可在 [Releases](https://github.com/191611/walkman-suite/releases) 直接下载。
 
 ---
 
 <a id="english"></a>
 ## English
 
-An end-to-end lossless music library manager, metadata & high-res cover organizer, USB CD ripper, and LAN transfer suite crafted for **Sony Walkman (WM1AM3 / Android Walkman) + Unraid NAS + Roon Core**.
+**Walkman Suite** is a flagship Black & Gold audiophile ecosystem crafted for **Sony Walkman (WM1AM3 / Android Walkman) + Unraid NAS + Roon Core**, uniting 4 native zero-bloat Android companion apps with a high-scale Docker music library studio.
 
-### Included Applications (5 Apps)
+### Highlights of the 4 Native Walkman Android Apps ([Full App Manual →](docs/ANDROID_APPS_MANUAL.md))
 
-1. **Unraid Walkman Studio** (Root — Docker Web App on `:8765`)
-   * **300k+ Track Scale**: SQLite WAL incremental scanner (`mtime_ns + size`), paginated browsing, grouped multi-CD subfolder view, disk thumbnail cache, and 6-metric library health dashboard.
-   * **6-Source Metadata & Cover Engine**: Apple iTunes > QQ Music > Discogs > MusicBrainz > Deezer > NetEase Cloud Music, supporting **Fuzzy / Catalog Number / Barcode / Discogs Release ID** modes, classical Discogs `index → sub_tracks` flattening, smart multi-CD disc-to-disc alignment, duration-fingerprint guardrails, manual per-disc & per-track override, and Baseline JPEG enforcement.
-   * **Dual-Mode Lossless FLAC Converter**: Converts WAV / APE / ALAC to FLAC (strictly skipping DSD/DSF/DFF) either in-place (`keep` / `.trash_converted` / `delete`) or outputting cleanly into `/music/walkman` without touching your Roon library.
-   * **Zero-Copy Hardlink Workspace & Direct Walkman Push**: Stage selected albums via hardlinks in `/music/walkman` and stream directly to `Walkman Transfer` (`:8899`) with explicit `Content-Length` 64KB chunking and automatic Sony W.Music MediaStore refresh.
-2. **Walkman Roon Bridge** ([`android-apps/walkman-roon-bridge`](android-apps/walkman-roon-bridge)) — Roon playback bridge with frameless HD artwork UI on Walkman.
-3. **Walkman CD** ([`android-apps/walkman-cd`](android-apps/walkman-cd)) — Direct USB optical drive lossless FLAC ripper with Discogs/MusicBrainz catalog & barcode lookup.
-4. **Walkman Transfer** ([`android-apps/walkman-transfer`](android-apps/walkman-transfer)) — Streaming Wi-Fi HTTP file receiver (`:8899`) + Unraid SMB2/3 bidirectional sync.
-5. **Walkman Tagger** ([`android-apps/walkman-tagger`](android-apps/walkman-tagger)) — On-device 5-source HD cover & metadata organizer with ≥95% visual similarity matching and duration guardrails.
+1. **Walkman Roon Bridge** ([`android-apps/walkman-roon-bridge`](android-apps/walkman-roon-bridge))
+   * **Hi-Res Native Audio Path**: Designed for Sony Walkman's high-resolution output (**up to 384 kHz PCM / DSD**), avoiding standard Android 48 kHz resampling bottlenecks.
+   * **Roon Extension Integration**: Frameless obsidian HD artwork (`FIT_CENTER`), full multi-line classical titles, live seek & transport controls.
+2. **Walkman CD** ([`android-apps/walkman-cd`](android-apps/walkman-cd))
+   * **Offset-Corrected USB CD Ripping (No PC Needed)**: Direct USB-C SCSI CDDA ripping to lossless FLAC with built-in **AccurateRip drive read-offset compensation (`DriveOffsetDb`)**.
+   * **4-Mode Physical Disc Lookup**: Catalog Number (`CatNo`), Barcode, Fuzzy, and Discogs URL/ID with CD-only filtering, pressing notes preview, and automatic track-count verification.
+3. **Walkman Tagger** ([`android-apps/walkman-tagger`](android-apps/walkman-tagger))
+   * **5-Source Cover & Metadata Engine**: Priority ranked **Apple iTunes > QQ Music > Discogs > Deezer > NetEase**, with filename noise stripping and bidirectional `Title - Artist` / `Artist - Title` matching.
+   * **≥95% Visual Similarity Auto-Upgrade + Duration Guardrail**: Two-stage fast thumbnail screening upgrades blurry covers to exact-match 1000×1000 artwork while strictly refusing to overwrite track titles/filenames if audio duration does not match (protecting multi-movement classical works). All covers are encoded as **Baseline JPEG** for 100% Sony W.Music compatibility.
+4. **Walkman Transfer** ([`android-apps/walkman-transfer`](android-apps/walkman-transfer))
+   * **64KB Streaming HTTP Server (`:8899`)**: Handles 10GB+ DSD/FLAC transfers with `< 1MB` RAM and triggers instant Android `MediaScannerConnection` refresh for Sony W.Music.
+   * **Built-in SMB2/3 Unraid Sync**: Zero-server bidirectional incremental sync merging both Internal Storage and TF Card rips.
+
+### Unraid Walkman Studio (Docker Web App on `:8765` · [Full Deployment Manual →](docs/USER_MANUAL.md))
+* **300k+ Track Scale**: SQLite WAL incremental scanner, paginated grouped multi-CD browsing, 6-metric library health dashboard, and one-click Progressive-to-Baseline JPEG repair.
+* **Classical Multi-CD Smart Alignment**: Flattens Discogs `index → sub_tracks`, auto-maps out-of-order CD folders to `Disc 1..N` via track count + duration fingerprints, with per-disc & per-track manual overrides.
+* **Dual-Mode Lossless FLAC Converter**: WAV/APE/ALAC → FLAC via `ffmpeg` (strictly skipping DSD/DSF/DFF), either in-place (`keep` / `.trash_converted` / `delete`) or outputting directly into `/music/walkman`.
+* **Zero-Copy Hardlink Workspace & Direct Walkman Push**: Stage albums via hardlinks in `/music/walkman` and stream directly to `Walkman Transfer` (`:8899`).
 
 ### Quick Start (Docker)
 
 ```bash
 cp .env.example .env
-# Edit MUSIC_DIR, DATA_DIR, WALKMAN_URL, DISCOGS_TOKEN in .env
 docker compose up -d --build
 ```
 
-See [docs/USER_MANUAL.md](docs/USER_MANUAL.md) for the full illustrated guide, Unraid native DockerMan XML template setup, and FAQ. Prebuilt signed APKs for all 4 Walkman Android apps are attached under **GitHub Releases**.
+Prebuilt signed APKs for all 4 Walkman apps are attached under **[GitHub Releases](https://github.com/191611/walkman-suite/releases)**.
 
 ## License
 

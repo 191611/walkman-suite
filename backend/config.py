@@ -15,7 +15,7 @@ class AppConfig:
     music_dir: Path = Path("/music")
     data_dir: Path = Path("/data")
     port: int = 8765
-    walkman_url: str = "http://192.168.123.245:8899"
+    walkman_url: str = "http://192.168.1.200:8899"
     roon_dir: str = "音乐库"
     walkman_workspace_dir: str = "walkman"
     discogs_token: str = ""

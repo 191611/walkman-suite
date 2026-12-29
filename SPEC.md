@@ -7,7 +7,7 @@ A containerized, high-performance Music Library Manager & Sony Walkman Push Cons
   - `/music/音乐库` is the Roon Core watched directory (highlighted in UI).
   - `/music/walkman` is the dedicated Walkman Staging Workspace (auto-created if missing).
 - Persistent app data (SQLite DB, thumbnail cache, config): mounted at `/data`.
-- Target Walkman device: Sony WM1AM3 running `Walkman 传歌` HTTP server on `:8899` (default `http://192.168.123.245:8899`, configurable in Settings).
+- Target Walkman device: Sony WM1AM3 running `Walkman 传歌` HTTP server on `:8899` (default `http://192.168.1.200:8899`, configurable in Settings).
 
 ## Tech Stack
 - **Backend**: Python 3.11 + FastAPI + Uvicorn (async) + SQLite (`WAL` mode, indexed queries)

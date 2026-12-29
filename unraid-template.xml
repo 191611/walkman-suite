@@ -13,7 +13,7 @@
   <Category>MediaApp:Music</Category>
   <WebUI>http://[IP]:[PORT:8765]/</WebUI>
   <TemplateURL/>
-  <Icon>http://192.168.123.54:8765/icon.png</Icon>
+  <Icon>http://[IP]:[PORT:8765]/icon.png</Icon>
   <ExtraParams>--restart=unless-stopped</ExtraParams>
   <PostArgs/>
   <CPUset/>
@@ -24,7 +24,7 @@
   <Config Name="WebUI 端口" Target="8765" Default="8765" Mode="tcp" Description="Web 管理界面端口" Type="Port" Display="always" Required="true" Mask="false">8765</Config>
   <Config Name="音乐库目录" Target="/music" Default="/mnt/user/Musics" Mode="rw" Description="Unraid 音乐共享目录（含 Roon 音乐库与 walkman 工作区）" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/Musics</Config>
   <Config Name="应用数据目录" Target="/data" Default="/mnt/user/appdata/unraidwalkman" Mode="rw" Description="SQLite 索引、缩略图缓存与设置持久化目录" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/unraidwalkman</Config>
-  <Config Name="Walkman 传歌地址" Target="WALKMAN_URL" Default="http://192.168.123.245:8899" Mode="" Description="黑砖 Walkman 传歌 HTTP 服务地址" Type="Variable" Display="always" Required="false" Mask="false">http://192.168.123.245:8899</Config>
+  <Config Name="Walkman 传歌地址" Target="WALKMAN_URL" Default="http://192.168.1.200:8899" Mode="" Description="黑砖 Walkman 传歌 HTTP 服务地址" Type="Variable" Display="always" Required="false" Mask="false">http://192.168.1.200:8899</Config>
   <Config Name="Roon 监听目录名" Target="ROON_DIR" Default="音乐库" Mode="" Description="/music 下 Roon Core 监听的子目录名" Type="Variable" Display="always" Required="false" Mask="false">音乐库</Config>
   <Config Name="Walkman 工作区目录名" Target="WALKMAN_WORKSPACE_DIR" Default="walkman" Mode="" Description="/music 下供黑砖精选/转换输出的工作区目录名" Type="Variable" Display="always" Required="false" Mask="false">walkman</Config>
   <Config Name="Discogs Token" Target="DISCOGS_TOKEN" Default="" Mode="" Description="Discogs Personal Access Token（选填，也可在网页设置中填写）" Type="Variable" Display="always" Required="false" Mask="true"/>

@@ -276,7 +276,7 @@ public class MainActivity extends Activity implements TransferService.UiCallback
         hdr.setPadding(0, 0, 0, dp(8));
         cfgCard.addView(hdr);
 
-        smbHostEt = makeFieldInput("Unraid IP（如 192.168.123.100）", prefs.getString("smb_host", ""));
+        smbHostEt = makeFieldInput("Unraid IP（如 192.168.1.100）", prefs.getString("smb_host", ""));
         smbShareEt = makeFieldInput("共享名（如 music / Media）", prefs.getString("smb_share", "music"));
         smbSubEt = makeFieldInput("子目录（选填，如 Roon/WalkmanCD）", prefs.getString("smb_sub", ""));
         smbUserEt = makeFieldInput("SMB 用户名（公开共享可留空）", prefs.getString("smb_user", ""));

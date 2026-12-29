@@ -461,7 +461,7 @@ public class MainActivity extends Activity implements BridgeService.UiListener {
         form.addView(nameEt);
 
         form.addView(makeDialogLabel("Roon Server IP（留空则自动局域网发现）"));
-        EditText ipEt = makeDialogInput(prefs.getString("server_ip", ""), "例如 192.168.123.54");
+        EditText ipEt = makeDialogInput(prefs.getString("server_ip", ""), "例如 192.168.1.100");
         ipEt.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         form.addView(ipEt);
 

@@ -108,7 +108,6 @@ public class MainActivity extends Activity {
     private TextView pathCrumbText;
     private LinearLayout permBanner;
     private Button fixCurrentDirBtn;
-    private Button autoUpgradeBtn;
     private TextView[] filterTabs = new TextView[2];
     private boolean onlyNeedsFix = false;
     private LinearLayout listContainer;
@@ -280,17 +279,8 @@ public class MainActivity extends Activity {
             if (currentDirSelfEntry != null) showFixCoverDialog(currentDirSelfEntry);
         });
         LinearLayout.LayoutParams fcLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(42));
-        fcLp.bottomMargin = dp(6);
+        fcLp.bottomMargin = dp(8);
         root.addView(fixCurrentDirBtn, fcLp);
-
-        // One-tap auto-upgrade button: upgrades all items with >=95% visual match to highest-res cover
-        autoUpgradeBtn = makeDarkButton("⚡ 一键自动升级（原图相似度 ≥95% 自动换最高清）");
-        autoUpgradeBtn.setTextColor(GOLD_BRIGHT);
-        autoUpgradeBtn.setVisibility(View.GONE);
-        autoUpgradeBtn.setOnClickListener(v -> startBatchAutoUpgrade95());
-        LinearLayout.LayoutParams auLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(38));
-        auLp.bottomMargin = dp(8);
-        root.addView(autoUpgradeBtn, auLp);
 
         // Filter row: 全部文件夹 | 仅看缺封面 / 低清
         LinearLayout filterRow = new LinearLayout(this);
@@ -437,13 +427,6 @@ public class MainActivity extends Activity {
                     fixCurrentDirBtn.setVisibility(View.VISIBLE);
                 } else {
                     fixCurrentDirBtn.setVisibility(View.GONE);
-                }
-                int eligibleAuto = countAutoUpgradeEligible(childEntries, trackEntries);
-                if (eligibleAuto > 0) {
-                    autoUpgradeBtn.setText("⚡ 一键自动升级当前页 " + eligibleAuto + " 项（原图 ≥95% 换最高清）");
-                    autoUpgradeBtn.setVisibility(View.VISIBLE);
-                } else {
-                    autoUpgradeBtn.setVisibility(View.GONE);
                 }
                 renderFolderList();
             });
@@ -2559,13 +2542,6 @@ public class MainActivity extends Activity {
                     openDirectory(currentDir);
                 } else {
                     renderFolderList();
-                }
-                int rem = countAutoUpgradeEligible(currentEntries, currentTracks);
-                if (rem > 0) {
-                    autoUpgradeBtn.setText("⚡ 一键自动升级当前页 " + rem + " 项（原图 ≥95% 换最高清）");
-                    autoUpgradeBtn.setVisibility(View.VISIBLE);
-                } else {
-                    autoUpgradeBtn.setVisibility(View.GONE);
                 }
                 String extra = (writeMeta ? "（含元数据）" : "") + (fRen > 0 ? (" · 重命名 " + fRen + " 项") : "");
                 Toast.makeText(this, "批量替换完成：成功 " + fOk + " 项" + extra

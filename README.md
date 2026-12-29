@@ -28,7 +28,7 @@
 | :--- | :--- |
 | **1. 🎧 Walkman Roon Bridge** | `384kHz/DSD 硬件直通` · `绕开安卓 SRC 重采样` · `Roon 同步高清封面` · `黑金无边框播放页` |
 | **2. 💿 Walkman CD** | `免电脑 USB 光驱直抓` · `AccurateRip 偏移补偿` · `编号/条码/Discogs 搜碟` · `版次预览与音轨校验` |
-| **3. ⚡ Walkman 整理** | `5 源高清封面抓取` · `≥95% 原图同款升级` · `时长指纹防误改门禁` · `强制 Baseline 防黑块` |
+| **3. ⚡ Walkman 整理** | `5 源高清封面抓取` · `原图同款智能置顶` · `整夹换图与时长校验` · `强制 Baseline 防黑块` |
 
 > **设备兼容性说明**：本项目全部 4 款 Android App 均在 **Sony NW-WM1AM3（黑砖三代 · Android 16）** 上实机开发并验证通过。其他运行 Android 13+（API 33+）的安卓 Walkman 尚未实机测试（尤其 `Walkman Roon Bridge` 的底层高解析直通与 `Walkman CD` 的 USB 光驱供电/SCSI 兼容性因机型而异），欢迎其他机型玩家自测并提交 Issue 反馈！
 
@@ -52,10 +52,10 @@
 * **4 模精准搜碟 + 古典首版识别**：支持 **唱片编号（CatNo）/ 条形码（Barcode）/ 模糊 / Discogs 链接与 ID** 4 种检索模式，自动过滤黑胶 LP 与磁带、只留 CD 版次；
 * **版次详情预览 & 音轨数校验**：点击任意候选弹出高清大图封面、压制国家/年份/厂牌/Notes 备注及完整分乐章曲目表，绿标自动提示 **`✓ 音轨数完全吻合`**，抓轨后自动内嵌 Baseline JPEG 封面并同步生成 `cover.jpg` / `folder.jpg`。
 
-#### 3. ⚡ Walkman 整理 — 5 源高清封面抓取 & 原图同款防误改引擎
+#### 3. ⚡ Walkman 整理 — 5 源高清封面抓取 & 整夹元数据整理
 * **5 大音源智能优先级**：严格按 **Apple iTunes > QQ 音乐 > Discogs（1700 万实体盘库）> Deezer > 网易云音乐** 排序；自动清洗 `[Hi-Res]`、`(FLAC)`、`24bit`、`无损` 等文件名杂质，双向兼容「曲名-歌手」与「歌手-曲名」；
-* **视觉像素比对（`≥ 95%` 原图同款一键升级）**：两阶段极速筛选（6 线程先拉轻量缩略图初筛前 40 张，命中 `≥ 95%` 原图同款再拉高清原图复核），支持 **`仅升级低清（< 600px）`** 或 **`升级全部 < 1000px`**，只把模糊老图替换为同款 1000×1000 高清图，绝不乱换封面；
-* **时长指纹硬门禁（古典乐章防误改）**：读取本地 FLAC / MP3 / DSF 精确时长，**只有时长吻合的曲目才允许修改曲名、轨号和文件名**，时长未吻合仅升级高清封面与专辑信息，彻底避免协奏曲第 1/2/3 乐章共用封面导致互相覆盖；
+* **原图同款置顶 + 时长指纹校验**：手动搜索时自动与旧封面比对像素相似度并置顶原图同款，同时读取本地 FLAC / MP3 / DSF 精确时长，匹配曲目绿标提示 **`⏱ 时长吻合`**，一眼分辨同专辑不同乐章；
+* **整夹批量换封面 & 官方曲目对齐**：支持在专辑目录内一键将选定的 1000×1000 高清封面写入全部歌曲 + `folder.jpg`，并可选拉取官方曲目表逐首对齐标签；
 * **强制 Baseline JPEG 规范**：所有写入的封面统一转码为标准非渐进式 Baseline JPEG，彻底根治索尼 W.Music “有内嵌封面却显示黑块/问号”的兼容性问题。
 
 ---
@@ -67,7 +67,7 @@
 ```bash
 adb install -r Walkman-Roon-Bridge.apk
 adb install -r Walkman-CD-v2.14.apk
-adb install -r Walkman-Tagger-v3.4.apk
+adb install -r Walkman-Tagger-v3.5.apk
 ```
 
 ### 免费获取与填写 Discogs Token（强烈推荐 · 解锁 1700 万张实体 CD 库）
@@ -140,11 +140,11 @@ docker compose up -d --build
 | :--- | :--- |
 | **1. 🎧 Walkman Roon Bridge** | `Up to 384kHz/DSD Direct` · `Bypass Android SRC` · `Live Roon HD Artwork` · `Frameless Black & Gold UI` |
 | **2. 💿 Walkman CD** | `PC-Free USB CD Ripping` · `AccurateRip Offset Fix` · `CatNo/Barcode/Discogs` · `Track-Count Preview` |
-| **3. ⚡ Walkman Tagger** | `5-Source HD Covers` · `≥95% Exact-Match Upgrade` · `Duration Guardrail` · `Baseline JPEG Output` |
+| **3. ⚡ Walkman Tagger** | `5-Source HD Covers` · `Visual Match Pinning` · `Album Track Alignment` · `Baseline JPEG Output` |
 
 1. **Walkman Roon Bridge** ([`android-apps/walkman-roon-bridge`](android-apps/walkman-roon-bridge)) — Native high-resolution audio path (**up to 384 kHz PCM / DSD**), avoiding standard Android 48 kHz resampling, paired with Roon Extension live frameless HD artwork (`FIT_CENTER`) and full multi-line classical titles.
 2. **Walkman CD** ([`android-apps/walkman-cd`](android-apps/walkman-cd)) — Direct USB-C SCSI optical drive lossless FLAC ripper with built-in **AccurateRip drive read-offset compensation (`DriveOffsetDb`)**, 4-mode disc lookup (`CatNo` / Barcode / Fuzzy / Discogs ID), CD-only filtering, and pressing preview.
-3. **Walkman Tagger** ([`android-apps/walkman-tagger`](android-apps/walkman-tagger)) — On-device 5-source cover & metadata organizer (**Apple iTunes > QQ Music > Discogs > Deezer > NetEase**) with two-stage **≥95% visual similarity** auto-upgrade, **audio duration fingerprint guardrail** (protects multi-movement classical tracks), and forced **Baseline JPEG** encoding for 100% Sony W.Music compatibility.
+3. **Walkman Tagger** ([`android-apps/walkman-tagger`](android-apps/walkman-tagger)) — On-device 5-source cover & metadata organizer (**Apple iTunes > QQ Music > Discogs > Deezer > NetEase**) with visual similarity pinning, folder-wide cover & tracklist alignment, **audio duration matching badges**, and forced **Baseline JPEG** encoding for 100% Sony W.Music compatibility.
 
 ### Getting a Free Discogs Token (Recommended)
 1. Sign in at [discogs.com](https://www.discogs.com/) and open **[https://www.discogs.com/settings/developers](https://www.discogs.com/settings/developers)**.

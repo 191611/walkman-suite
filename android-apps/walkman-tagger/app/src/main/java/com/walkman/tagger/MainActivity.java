@@ -273,7 +273,7 @@ public class MainActivity extends Activity {
         refreshPermBanner();
 
         // Action button shown when current open folder directly contains audio tracks
-        fixCurrentDirBtn = makeGoldButton("🖼 为当前文件夹匹配 / 升级高清封面");
+        fixCurrentDirBtn = makeGoldButton("🖼 为当前文件夹统一更换封面");
         fixCurrentDirBtn.setVisibility(View.GONE);
         fixCurrentDirBtn.setOnClickListener(v -> {
             if (currentDirSelfEntry != null) showFixCoverDialog(currentDirSelfEntry);
@@ -423,7 +423,7 @@ public class MainActivity extends Activity {
                 if (selfEntry.isAlbum()) {
                     String covInfo = selfEntry.coverW > 0
                             ? (selfEntry.coverW + "×" + selfEntry.coverH) : "缺封面";
-                    fixCurrentDirBtn.setText("🖼 一键批量升级当前整夹封面（" + selfEntry.totalAudio() + " 首 · " + covInfo + "）");
+                    fixCurrentDirBtn.setText("🖼 为当前文件夹统一更换封面（" + selfEntry.totalAudio() + " 首 · " + covInfo + "）");
                     fixCurrentDirBtn.setVisibility(View.VISIBLE);
                 } else {
                     fixCurrentDirBtn.setVisibility(View.GONE);

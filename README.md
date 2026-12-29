@@ -22,6 +22,18 @@
 <a id="中文说明"></a>
 ## 中文说明
 
+### 3 秒看懂核心卖点
+
+| 应用 | 核心亮点（一句话速览） |
+| :--- | :--- |
+| **🎧 Walkman Roon Bridge** | `384kHz/DSD 硬件直通` · `绕开安卓 SRC 重采样` · `Roon 同步高清封面` · `黑金无边框播放页` |
+| **💿 Walkman CD** | `免电脑 USB 光驱直抓` · `AccurateRip 偏移补偿` · `编号/条码/Discogs 搜碟` · `版次预览与音轨校验` |
+| **⚡ Walkman 整理** | `5 源高清封面抓取` · `≥95% 原图同款升级` · `时长指纹防误改门禁` · `强制 Baseline 防黑块` |
+| **🚀 Walkman 传歌** | `64KB 流式不爆内存` · `传完秒刷 W.Music` · `免服务端 SMB 同步 NAS` · `内置+TF 卡合并增量` |
+| **🖥️ Unraid Walkman Studio** | `30 万+ 曲库不卡顿` · `多碟套装智能聚类对齐` · `双模式转 FLAC 不碰 DSD` · `硬链接零空间直推黑砖` |
+
+---
+
 ### 为什么做这套工具？
 索尼安卓 Walkman（如黑砖三代 WM1AM3、二代 WM1AM2 等）硬件素质极佳，但日常折腾发烧曲库时有四个长期痛点：**第三方 App 难走高解析直通通道、实体 CD 抓轨依赖电脑、大容量无损/DSD 传歌慢且 W.Music 不刷新、古典/老专辑封面糊或渐进式 JPEG 不显示**。
 
@@ -90,6 +102,16 @@ docker compose up -d --build
 ## English
 
 **Walkman Suite** is a flagship Black & Gold audiophile ecosystem crafted for **Sony Walkman (WM1AM3 / Android Walkman) + Unraid NAS + Roon Core**, uniting 4 native zero-bloat Android companion apps with a high-scale Docker music library studio.
+
+### At a Glance
+
+| App | Key Highlights |
+| :--- | :--- |
+| **🎧 Walkman Roon Bridge** | `Up to 384kHz/DSD Direct` · `Bypass Android SRC` · `Live Roon HD Artwork` · `Frameless Black & Gold UI` |
+| **💿 Walkman CD** | `PC-Free USB CD Ripping` · `AccurateRip Offset Fix` · `CatNo/Barcode/Discogs` · `Track-Count Preview` |
+| **⚡ Walkman Tagger** | `5-Source HD Covers` · `≥95% Exact-Match Upgrade` · `Duration Guardrail` · `Baseline JPEG Output` |
+| **🚀 Walkman Transfer** | `64KB Streaming (<1MB RAM)` · `Instant W.Music Scan` · `Serverless SMB2/3 Sync` · `Internal + TF Card Merge` |
+| **🖥️ Unraid Walkman Studio** | `300k+ Track SQLite WAL` · `Smart Multi-CD Alignment` · `Dual-Mode FLAC (No DSD)` · `Zero-Copy Hardlink Push` |
 
 ### Highlights of the 4 Native Walkman Android Apps ([Full App Manual →](docs/ANDROID_APPS_MANUAL.md))
 

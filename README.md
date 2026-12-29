@@ -12,7 +12,8 @@
 <p align="center">
   <a href="#中文说明">中文说明</a> ·
   <a href="#english">English</a> ·
-  <a href="docs/USER_MANUAL.md">📖 完整图文使用与部署手册</a> ·
+  <a href="docs/ANDROID_APPS_MANUAL.md">📱 黑砖 4 大 App 图文手册</a> ·
+  <a href="docs/USER_MANUAL.md">🖥️ Unraid 服务端部署与使用手册</a> ·
   <a href="https://github.com/191611/walkman-suite/releases">📦 下载黑砖 APK (Releases)</a>
 </p>
 
@@ -21,7 +22,15 @@
 <a id="中文说明"></a>
 ## 中文说明
 
-### 界面预览
+### 实机界面预览
+
+#### 1) 黑砖 4 大原生 Android App（黑金旗舰 UI · [查看完整 App 图文手册](docs/ANDROID_APPS_MANUAL.md)）
+
+| Walkman Roon Bridge | Walkman CD（USB 抓轨） | Walkman 传歌（:8899 / SMB） | Walkman 整理（5 源修图） |
+| :---: | :---: | :---: | :---: |
+| ![Walkman Roon Bridge](docs/images/app-01-roon-bridge.png) | ![Walkman CD](docs/images/app-02-cd-player.png) | ![Walkman 传歌](docs/images/app-03-transfer.png) | ![Walkman 整理](docs/images/app-04-tagger.png) |
+
+#### 2) Unraid Walkman Studio Web 端（[查看完整部署与使用手册](docs/USER_MANUAL.md)）
 
 | 曲库浏览与多碟分组视图 | 6 源封面匹配、编号/条码检索与多碟时长预览 |
 | :---: | :---: |

@@ -149,7 +149,13 @@ flowchart LR
 
 ## 3. 黑砖 4 大 Android 伴侣 App 使用指南
 
-4 个预编译签名的独立 APK 均可在仓库 **GitHub Releases** 中直接下载安装（支持 `adb install xxx.apk` 或拷入黑砖点击安装）。
+> 如需逐项功能、权限设置、抓轨/搜碟/传歌/同款升级的完整操作教程，请直接阅读专门的 **[📱 黑砖 4 大 Android App 完整图文手册 (`ANDROID_APPS_MANUAL.md`)](ANDROID_APPS_MANUAL.md)**。
+
+| Walkman Roon Bridge | Walkman CD | Walkman 传歌 | Walkman 整理 |
+| :---: | :---: | :---: | :---: |
+| ![Walkman Roon Bridge](images/app-01-roon-bridge.png) | ![Walkman CD](images/app-02-cd-player.png) | ![Walkman 传歌](images/app-03-transfer.png) | ![Walkman 整理](images/app-04-tagger.png) |
+
+4 个预编译签名的独立 APK 均可在仓库 **GitHub Releases** 中直接下载安装（支持 `adb install` 或拷入黑砖点击安装）。
 
 ### 3.1 Walkman Roon Bridge
 * **路径**：[`android-apps/walkman-roon-bridge`](../android-apps/walkman-roon-bridge)

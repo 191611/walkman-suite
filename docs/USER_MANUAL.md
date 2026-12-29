@@ -1,6 +1,6 @@
 # Walkman Suite 完整使用与部署手册
 
-> 面向 **Sony Walkman（WM1AM3 / 安卓 Walkman）+ Unraid NAS + Roon Core** 的一站式无损音乐管理、封面/元数据整理、CD 抓轨与局域网高速直推方案。
+> 面向 **Sony NW-WM1AM3（黑砖三代）+ Unraid NAS + Roon Core** 的一站式无损音乐管理、封面/元数据整理、CD 抓轨与局域网高速直推方案。
 
 ---
 

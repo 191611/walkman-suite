@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <strong>专为 Sony Walkman（WM1AM3 / WM1AM2 / ZX707 / A306 等安卓 Walkman）打造的黑金旗舰发烧伴侣套件</strong><br/>
-  <em>Flagship Black &amp; Gold Native Android Suite for Sony Walkman: Hi-Res Roon Bridge, Offset-Corrected USB CD Ripper &amp; 5-Source HD Cover Tagger (+ Optional NAS/Unraid Companion)</em>
+  <strong>专为 Sony NW-WM1AM3（黑砖三代）打造并实机验证的黑金旗舰发烧伴侣套件</strong><br/>
+  <em>Flagship Black &amp; Gold Native Android Suite built &amp; verified on Sony NW-WM1AM3 (Android 16): Hi-Res Roon Bridge, Offset-Corrected USB CD Ripper &amp; 5-Source HD Cover Tagger (+ Optional NAS/Unraid Companion)</em>
 </p>
 
 <p align="center">
@@ -29,6 +29,8 @@
 | **1. 🎧 Walkman Roon Bridge** | `384kHz/DSD 硬件直通` · `绕开安卓 SRC 重采样` · `Roon 同步高清封面` · `黑金无边框播放页` |
 | **2. 💿 Walkman CD** | `免电脑 USB 光驱直抓` · `AccurateRip 偏移补偿` · `编号/条码/Discogs 搜碟` · `版次预览与音轨校验` |
 | **3. ⚡ Walkman 整理** | `5 源高清封面抓取` · `≥95% 原图同款升级` · `时长指纹防误改门禁` · `强制 Baseline 防黑块` |
+
+> **设备兼容性说明**：本项目全部 4 款 Android App 均在 **Sony NW-WM1AM3（黑砖三代 · Android 16）** 上实机开发并验证通过。其他运行 Android 13+（API 33+）的安卓 Walkman 尚未实机测试（尤其 `Walkman Roon Bridge` 的底层高解析直通与 `Walkman CD` 的 USB 光驱供电/SCSI 兼容性因机型而异），欢迎其他机型玩家自测并提交 Issue 反馈！
 
 > **进阶可选模块（非必需，适合有 NAS / Unraid 的玩家）**：[Walkman 传歌](#进阶可选项目非必需--适合-nas--unraid-用户)（`64KB 流式传歌` · `秒刷 W.Music` · `SMB 同步`）与 [Unraid Walkman Studio](#进阶可选项目非必需--适合-nas--unraid-用户)（`30 万+ 曲库管理` · `多碟智能对齐` · `双模式转 FLAC`）。**没有 NAS 也可以 100% 独立使用上面 3 款主力 App！**
 
@@ -130,7 +132,7 @@ docker compose up -d --build
 <a id="english"></a>
 ## English
 
-**Walkman Suite** is a flagship Black & Gold native Android suite for **Sony Walkman (WM1AM3 / WM1AM2 / ZX707 / A306)** — centered on **3 standalone zero-NAS apps** you can install immediately, plus optional NAS/Unraid companions for large-library power users.
+**Walkman Suite** is a flagship Black & Gold native Android suite built and verified on **Sony NW-WM1AM3 (Android 16)** — centered on **3 standalone zero-NAS apps** you can install immediately, plus optional NAS/Unraid companions for large-library power users. *(Other Android 13+ Walkman models have not been physically tested yet — community test reports & issues are welcome!)*
 
 ### Core 3 Standalone Walkman Apps (Recommended for Everyone · No NAS Required)
 

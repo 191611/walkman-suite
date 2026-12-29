@@ -53,11 +53,12 @@
 * **黑金无边框封面播放页**：支持 Roon 扩展协议同步实时封面（纯黑底无裁剪 `FIT_CENTER` 展示）、多行古典曲名完整换行、实时进度条与切歌控制；
 * **待机采样率仪表盘**：未播放时自动切换为极简黑金 `READY` / 采样率状态页，右上角 `⋮` 收纳服务启停与日志查看。
 
-### 使用步骤
+### 使用步骤（Roon 端必开两项）
 1. 打开 `Walkman Roon Bridge`，确保黑砖与 **Roon Server** 在同一局域网下；
-2. 在 Roon 客户端的 **设置 → 音频** 中启用该 Walkman 播放端（Squeezebox / DLNA 桥接）；
-3. 在 Roon 客户端 **设置 → 扩展** 中点「启用」`Walkman Roon Bridge` 扩展，App 即可自动同步高清专辑封面、实时曲名与进度条；
-4. 如未自动发现 Roon Server，点右上角 `⋮` 手动填写 Roon Server 局域网 IP 即可。
+2. **开启 Squeezebox 音频支持**：打开 Roon 客户端 → **设置（Settings）→ 设置（Setup）** → 打开 **「启用 Squeezebox 支持（Enable Squeezebox support）」**；
+3. **启用黑砖音频区**：进入 Roon **设置 → 音频（Audio）**，找到黑砖设备点 **「启用（Enable）」** 并命名即可作为播放端输出；
+4. **启用 Roon 扩展（同步高清封面与进度）**：进入 Roon **设置 → 扩展（Extensions）**，找到 `Walkman Roon Bridge` 点击 **「启用（Enable）」**，App 即可自动同步高清专辑封面、实时曲名与进度条；
+5. 如未自动发现 Roon Server，点黑砖 App 右上角 `⋮` 手动填写 Roon Server 局域网 IP 即可。
 
 ---
 

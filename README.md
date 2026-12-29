@@ -45,6 +45,9 @@
 #### 1. 🎧 Walkman Roon Bridge — 原生高解析 Roon 串流桥接
 * **突破安卓低采样率限制**：深度适配 Sony Walkman 原生硬件音频输出通道，支持 **UP TO 384 kHz PCM / DSD** 高规格直通播放，告别普通第三方客户端被强行重采样的音质劣化；
 * **Roon 扩展联动 + 无边框高清封面**：接入 Roon 扩展协议，实时同步高清专辑封面（纯黑底 `FIT_CENTER` 零裁剪）、古典多行长曲名完整显示与双向切歌/进度控制；
+* **Roon 端必开配置（两步即连）**：
+  1. **开启音频推送**：Roon 客户端 → **设置（Settings）→ 设置（Setup）** → 打开 **「启用 Squeezebox 支持（Enable Squeezebox support）」**，随后在 **设置 → 音频（Audio）** 中启用黑砖设备即可开始高解析串流；
+  2. **开启封面与进度同步**：Roon 客户端 → **设置（Settings）→ 扩展（Extensions）** → 找到 **`Walkman Roon Bridge`** 点 **「启用（Enable）」**，黑砖即可自动显示实时高清封面、曲名与进度条。
 * **极简待机仪表盘**：待机自动切换为低功耗采样率状态页，常驻无干扰。
 
 #### 2. 💿 Walkman CD — 免电脑 USB 光驱直抓无损 FLAC（带光驱偏移补偿）
@@ -143,6 +146,7 @@ docker compose up -d --build
 | **3. ⚡ Walkman Tagger** | `5-Source HD Covers` · `Visual Match Pinning` · `Album Track Alignment` · `Baseline JPEG Output` |
 
 1. **Walkman Roon Bridge** ([`android-apps/walkman-roon-bridge`](android-apps/walkman-roon-bridge)) — Native high-resolution audio path (**up to 384 kHz PCM / DSD**), avoiding standard Android 48 kHz resampling, paired with Roon Extension live frameless HD artwork (`FIT_CENTER`) and full multi-line classical titles.
+   * **Required Roon Settings**: (1) In Roon **Settings → Setup**, turn on **Enable Squeezebox support**, then enable the Walkman device under **Settings → Audio**; (2) In **Settings → Extensions**, click **Enable** on **`Walkman Roon Bridge`** for live HD cover art, track info, and seek controls.
 2. **Walkman CD** ([`android-apps/walkman-cd`](android-apps/walkman-cd)) — Direct USB-C SCSI optical drive lossless FLAC ripper with built-in **AccurateRip drive read-offset compensation (`DriveOffsetDb`)**, 4-mode disc lookup (`CatNo` / Barcode / Fuzzy / Discogs ID), CD-only filtering, and pressing preview.
 3. **Walkman Tagger** ([`android-apps/walkman-tagger`](android-apps/walkman-tagger)) — On-device 5-source cover & metadata organizer (**Apple iTunes > QQ Music > Discogs > Deezer > NetEase**) with visual similarity pinning, folder-wide cover & tracklist alignment, **audio duration matching badges**, and forced **Baseline JPEG** encoding for 100% Sony W.Music compatibility.
 

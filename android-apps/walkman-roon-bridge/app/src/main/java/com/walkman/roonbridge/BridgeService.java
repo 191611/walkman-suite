@@ -18,7 +18,9 @@ import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.net.wifi.WifiManager;
 import android.os.Build;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.os.PowerManager;
 
 import java.text.SimpleDateFormat;
@@ -94,6 +96,18 @@ public class BridgeService extends Service {
     private PowerManager.WakeLock wakeLock;
     private WifiManager.WifiLock wifiLock;
     private WifiManager.MulticastLock multicastLock;
+    private final Handler powerHandler = new Handler(Looper.getMainLooper());
+    private static final long IDLE_STOP_MS = 15L * 60L * 1000L; // 15 min idle auto-stop
+    private static final long DISCOVERY_MCAST_MS = 12L * 1000L; // 12s multicast discovery burst
+    private final Runnable releaseMcastTask = this::releaseMulticastLock;
+    private final Runnable idleStopTask = () -> {
+        if (isRunning && !isPlaying) {
+            appendLog("空闲超过 15 分钟，自动停止后台服务以省电");
+            stopBridge();
+            stopForeground(STOP_FOREGROUND_REMOVE);
+            stopSelf();
+        }
+    };
 
     private static volatile SlimProtoClient activeClientRef;
     private static volatile DlnaRendererServer activeDlnaRef;
@@ -178,7 +192,7 @@ public class BridgeService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent == null) return START_STICKY;
+        if (intent == null) return START_NOT_STICKY;
         String action = intent.getAction();
         if (ACTION_STOP.equals(action)) {
             stopBridge();
@@ -190,7 +204,7 @@ public class BridgeService extends Service {
             boolean fixed = intent.getBooleanExtra(EXTRA_FIXED_VOL, true);
             if (client != null) client.setFixedVolume(fixed);
             if (dlnaServer != null) dlnaServer.setFixedVolume(fixed);
-            return START_STICKY;
+            return START_NOT_STICKY;
         }
         if (ACTION_PLAY_PAUSE.equals(action)) {
             if (!isPlaying) requestAudioFocus();
@@ -199,15 +213,15 @@ public class BridgeService extends Service {
             } else {
                 doTransportControl("playpause", SlimProtoClient.IR_PLAY_PAUSE);
             }
-            return START_STICKY;
+            return START_NOT_STICKY;
         }
         if (ACTION_NEXT.equals(action)) {
             doTransportControl("next", SlimProtoClient.IR_NEXT);
-            return START_STICKY;
+            return START_NOT_STICKY;
         }
         if (ACTION_PREV.equals(action)) {
             doTransportControl("previous", SlimProtoClient.IR_PREV);
-            return START_STICKY;
+            return START_NOT_STICKY;
         }
         if (ACTION_SEEK.equals(action)) {
             int sec = intent.getIntExtra(EXTRA_SEEK_SECONDS, 0);
@@ -216,7 +230,7 @@ public class BridgeService extends Service {
             } else if (extClient != null && extClient.isAuthorizedAndReady()) {
                 extClient.sendSeek(sec);
             }
-            return START_STICKY;
+            return START_NOT_STICKY;
         }
         if (ACTION_START.equals(action)) {
             String name = intent.getStringExtra(EXTRA_NAME);
@@ -226,7 +240,7 @@ public class BridgeService extends Service {
             boolean enableDlna = intent.getBooleanExtra(EXTRA_ENABLE_DLNA, true);
             startBridge(name, ip, fixed, enableRoon, enableDlna);
         }
-        return START_STICKY;
+        return START_NOT_STICKY;
     }
 
     private void requestAudioFocus() {
@@ -279,7 +293,9 @@ public class BridgeService extends Service {
             startForeground(NOTIF_ID, notif);
         }
 
-        acquireLocks();
+        // Only hold multicast briefly during discovery; CPU & High-Perf Wi-Fi locks are acquired ONLY while playing!
+        acquireDiscoveryMulticastBriefly();
+        scheduleIdleStop();
 
         byte[] mac = getOrCreatePersistentMac();
         String macHex = formatMacHex(mac);
@@ -304,6 +320,7 @@ public class BridgeService extends Service {
                     }
                     if (status.contains("空闲") || status.contains("已暂停") || status.contains("已停止")) {
                         isPlaying = false;
+                        updatePowerState(false);
                         updateMediaSessionState(PlaybackState.STATE_PAUSED);
                         if (status.contains("空闲") || status.contains("已停止")) {
                             abandonAudioFocus();
@@ -312,6 +329,7 @@ public class BridgeService extends Service {
                         if (dlnaServer != null && dlnaServer.isPlaying()) dlnaServer.stopPlayback();
                         activeSource = "ROON";
                         isPlaying = true;
+                        updatePowerState(true);
                         requestAudioFocus();
                         updateMediaSessionState(PlaybackState.STATE_PLAYING);
                     }
@@ -382,6 +400,7 @@ public class BridgeService extends Service {
                     activeSource = "DLNA";
                     isConnected = true;
                     isPlaying = playing;
+                    updatePowerState(playing);
 
                     RoonExtensionClient.NowPlaying np = new RoonExtensionClient.NowPlaying();
                     np.authorized = true;
@@ -405,6 +424,7 @@ public class BridgeService extends Service {
                     activeSource = "DLNA";
                     isConnected = true;
                     isPlaying = true;
+                    updatePowerState(true);
                     currentSampleRate = sampleRate;
                     currentBitDepth = bitDepth;
                     currentOffloaded = offloaded;
@@ -545,25 +565,67 @@ public class BridgeService extends Service {
         notifyUi();
     }
 
-    private void acquireLocks() {
-        try {
-            PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "WalkmanRoonBridge::Audio");
-            wakeLock.acquire();
-        } catch (Throwable ignored) {
+    private void updatePowerState(boolean playingNow) {
+        if (playingNow) {
+            powerHandler.removeCallbacks(idleStopTask);
+            acquirePlaybackLocks();
+        } else {
+            releasePlaybackLocks();
+            scheduleIdleStop();
         }
+    }
+
+    private void scheduleIdleStop() {
+        powerHandler.removeCallbacks(idleStopTask);
+        if (isRunning && !isPlaying) {
+            powerHandler.postDelayed(idleStopTask, IDLE_STOP_MS);
+        }
+    }
+
+    private synchronized void acquireDiscoveryMulticastBriefly() {
         try {
             WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-            wifiLock = wm.createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "WalkmanRoonBridge::Wifi");
-            wifiLock.acquire();
-            multicastLock = wm.createMulticastLock("WalkmanRoonBridge::SSDP");
-            multicastLock.setReferenceCounted(true);
-            multicastLock.acquire();
+            if (wm != null && multicastLock == null) {
+                multicastLock = wm.createMulticastLock("WalkmanRoonBridge::SSDP");
+                multicastLock.setReferenceCounted(false);
+            }
+            if (multicastLock != null && !multicastLock.isHeld()) {
+                multicastLock.acquire();
+            }
+            powerHandler.removeCallbacks(releaseMcastTask);
+            powerHandler.postDelayed(releaseMcastTask, DISCOVERY_MCAST_MS);
         } catch (Throwable ignored) {
         }
     }
 
-    private void releaseLocks() {
+    private synchronized void releaseMulticastLock() {
+        try {
+            if (multicastLock != null && multicastLock.isHeld()) multicastLock.release();
+        } catch (Throwable ignored) {
+        }
+        multicastLock = null;
+    }
+
+    private synchronized void acquirePlaybackLocks() {
+        try {
+            PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+            if (pm != null && wakeLock == null) {
+                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "WalkmanRoonBridge::Audio");
+            }
+            if (wakeLock != null && !wakeLock.isHeld()) wakeLock.acquire();
+        } catch (Throwable ignored) {
+        }
+        try {
+            WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+            if (wm != null && wifiLock == null) {
+                wifiLock = wm.createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "WalkmanRoonBridge::Wifi");
+            }
+            if (wifiLock != null && !wifiLock.isHeld()) wifiLock.acquire();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private synchronized void releasePlaybackLocks() {
         try {
             if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
         } catch (Throwable ignored) {
@@ -572,13 +634,15 @@ public class BridgeService extends Service {
             if (wifiLock != null && wifiLock.isHeld()) wifiLock.release();
         } catch (Throwable ignored) {
         }
-        try {
-            if (multicastLock != null && multicastLock.isHeld()) multicastLock.release();
-        } catch (Throwable ignored) {
-        }
         wakeLock = null;
         wifiLock = null;
-        multicastLock = null;
+    }
+
+    private synchronized void releaseLocks() {
+        powerHandler.removeCallbacks(idleStopTask);
+        powerHandler.removeCallbacks(releaseMcastTask);
+        releasePlaybackLocks();
+        releaseMulticastLock();
     }
 
     private byte[] getOrCreatePersistentMac() {
@@ -678,6 +742,16 @@ public class BridgeService extends Service {
         if (!isRunning) return;
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         nm.notify(NOTIF_ID, buildMediaNotification());
+    }
+
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        if (!isPlaying) {
+            stopBridge();
+            stopForeground(STOP_FOREGROUND_REMOVE);
+            stopSelf();
+        }
+        super.onTaskRemoved(rootIntent);
     }
 
     @Override

@@ -10,11 +10,14 @@ import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.os.PowerManager;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Foreground Service hosting TransferHttpServer so big FLAC/DSD album transfers
@@ -35,6 +38,19 @@ public class TransferService extends Service {
     private TransferHttpServer server;
     private PowerManager.WakeLock wakeLock;
     private WifiManager.WifiLock wifiLock;
+    private final AtomicInteger activeRequests = new AtomicInteger(0);
+    private final Handler powerHandler = new Handler(Looper.getMainLooper());
+    private static final long LOCK_RELEASE_DELAY_MS = 30L * 1000L; // Release CPU/Wi-Fi locks 30s after last transfer
+    private static final long IDLE_STOP_MS = 15L * 60L * 1000L;    // Auto-stop server after 15 min idle
+    private final Runnable releaseLocksTask = () -> {
+        if (activeRequests.get() <= 0) releaseLocks();
+    };
+    private final Runnable idleStopTask = () -> {
+        if (activeRequests.get() <= 0) {
+            stopForeground(STOP_FOREGROUND_REMOVE);
+            stopSelf();
+        }
+    };
     private final List<String> logs = new ArrayList<>();
     private int uploadedCount = 0;
     private long uploadedBytes = 0L;
@@ -84,6 +100,24 @@ public class TransferService extends Service {
                 uploadedBytes = bytes;
                 notifyUi();
             }
+
+            @Override
+            public void onClientActivity(boolean active) {
+                if (active) {
+                    activeRequests.incrementAndGet();
+                    powerHandler.removeCallbacks(releaseLocksTask);
+                    powerHandler.removeCallbacks(idleStopTask);
+                    acquireLocks();
+                } else {
+                    int rem = Math.max(0, activeRequests.decrementAndGet());
+                    if (rem == 0) {
+                        powerHandler.removeCallbacks(releaseLocksTask);
+                        powerHandler.postDelayed(releaseLocksTask, LOCK_RELEASE_DELAY_MS);
+                        powerHandler.removeCallbacks(idleStopTask);
+                        powerHandler.postDelayed(idleStopTask, IDLE_STOP_MS);
+                    }
+                }
+            }
         });
     }
 
@@ -97,14 +131,27 @@ public class TransferService extends Service {
             startForeground(NOTIF_ID, notif);
         }
 
-        acquireLocks();
+        // Do NOT hold WakeLock/WifiLock while idle! Locks are acquired dynamically only during active transfers.
         server.start();
+        powerHandler.removeCallbacks(idleStopTask);
+        powerHandler.postDelayed(idleStopTask, IDLE_STOP_MS);
         notifyUi();
-        return START_STICKY;
+        return START_NOT_STICKY;
+    }
+
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        if (activeRequests.get() <= 0) {
+            stopForeground(STOP_FOREGROUND_REMOVE);
+            stopSelf();
+        }
+        super.onTaskRemoved(rootIntent);
     }
 
     @Override
     public void onDestroy() {
+        powerHandler.removeCallbacks(releaseLocksTask);
+        powerHandler.removeCallbacks(idleStopTask);
         if (server != null) server.stop();
         releaseLocks();
         instance = null;
@@ -121,7 +168,7 @@ public class TransferService extends Service {
         }
     }
 
-    private void acquireLocks() {
+    private synchronized void acquireLocks() {
         try {
             PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
             if (pm != null && wakeLock == null) {
@@ -137,7 +184,7 @@ public class TransferService extends Service {
         } catch (Throwable ignored) {}
     }
 
-    private void releaseLocks() {
+    private synchronized void releaseLocks() {
         try { if (wakeLock != null && wakeLock.isHeld()) wakeLock.release(); } catch (Throwable ignored) {}
         try { if (wifiLock != null && wifiLock.isHeld()) wifiLock.release(); } catch (Throwable ignored) {}
     }

@@ -20,17 +20,17 @@
 ### 1.1 下载与安装
 前往仓库 **[GitHub Releases](https://github.com/191611/walkman-suite/releases)** 下载对应 APK（可按需只装自己需要的 App）：
 
-* `Walkman-Roon-Bridge.apk` — Roon 串流桥接
+* `Walkman-Roon-Bridge-v1.1.apk` — Roon 串流桥接
 * `Walkman-CD-v2.14.apk` — USB 光驱播放与无损抓轨
-* `Walkman-Transfer-v2.1.apk` — Wi-Fi 传歌 & Unraid SMB 同步
+* `Walkman-Transfer-v2.2.apk` — Wi-Fi 传歌 & Unraid SMB 同步
 * `Walkman-Tagger-v3.5.apk` — 本机 5 源高清封面与元数据整理
 
 **安装方式**：
 * **方式 A（ADB 命令行，推荐）**：
   ```bash
-  adb install -r Walkman-Roon-Bridge.apk
+  adb install -r Walkman-Roon-Bridge-v1.1.apk
   adb install -r Walkman-CD-v2.14.apk
-  adb install -r Walkman-Transfer-v2.1.apk
+  adb install -r Walkman-Transfer-v2.2.apk
   adb install -r Walkman-Tagger-v3.5.apk
   ```
 * **方式 B（本机直接安装）**：将 APK 拷贝到 Walkman 内置存储，通过文件管理器点击安装（首次需允许「安装未知应用」）。

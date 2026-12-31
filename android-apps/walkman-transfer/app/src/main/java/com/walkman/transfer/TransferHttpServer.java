@@ -49,6 +49,7 @@ public class TransferHttpServer {
     public interface EventListener {
         void onLog(String msg);
         void onStatsChanged(int uploadedCount, long uploadedBytes);
+        default void onClientActivity(boolean active) {}
     }
 
     private final Context ctx;
@@ -118,6 +119,7 @@ public class TransferHttpServer {
     }
 
     private void handleClient(Socket socket) {
+        if (listener != null) listener.onClientActivity(true);
         try (Socket s = socket) {
             BufferedInputStream in = new BufferedInputStream(s.getInputStream(), 65536);
             BufferedOutputStream out = new BufferedOutputStream(s.getOutputStream(), 65536);
@@ -177,6 +179,8 @@ public class TransferHttpServer {
             }
         } catch (Throwable t) {
             Log.w(TAG, "Client note: " + t.getMessage());
+        } finally {
+            if (listener != null) listener.onClientActivity(false);
         }
     }
 

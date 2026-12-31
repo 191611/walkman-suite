@@ -68,7 +68,7 @@
 前往 **[GitHub Releases](https://github.com/191611/walkman-suite/releases)** 下载对应 APK，通过 ADB 或拷入黑砖直接安装即可（[详细权限与使用教程见手册](docs/ANDROID_APPS_MANUAL.md)）：
 
 ```bash
-adb install -r Walkman-Roon-Bridge.apk
+adb install -r Walkman-Roon-Bridge-v1.1.apk
 adb install -r Walkman-CD-v2.14.apk
 adb install -r Walkman-Tagger-v3.5.apk
 ```
